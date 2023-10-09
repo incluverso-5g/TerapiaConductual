@@ -1,0 +1,7 @@
+#include "il2cpp-config.h"
+#include "D:\UnityInstallations\2020.3.48f1\Editor\Data\il2cpp\libil2cpp\gc\BoehmGC.cpp"
+#include "D:\UnityInstallations\2020.3.48f1\Editor\Data\il2cpp\libil2cpp\gc\GCHandle.cpp"
+#include "D:\UnityInstallations\2020.3.48f1\Editor\Data\il2cpp\libil2cpp\gc\GarbageCollector.cpp"
+#include "D:\UnityInstallations\2020.3.48f1\Editor\Data\il2cpp\libil2cpp\gc\NullGC.cpp"
+#include "D:\UnityInstallations\2020.3.48f1\Editor\Data\il2cpp\libil2cpp\gc\WriteBarrier.cpp"
+#include "D:\UnityInstallations\2020.3.48f1\Editor\Data\il2cpp\libil2cpp\gc\WriteBarrierValidation.cpp"

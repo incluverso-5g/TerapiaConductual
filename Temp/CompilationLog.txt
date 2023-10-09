@@ -1,0 +1,50 @@
+# Starting compiling UnityEngine.TestRunner.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-b72f2df3a0769a143ac5f1e8bbcac219
+# Starting compiling UnityEngine.UI.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-3ab33b4a48efe864e968c67870aaa29d
+# Starting compiling Unity.Timeline.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-0110fdd6de4d5ac46bf03f5fd64ceb85
+# Starting compiling Unity.TextMeshPro.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-da88e195bbdcf5f4a8f60bc8377885a6
+# Starting compiling Unity.ProBuilder.Csg.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-7da8908a83c7aa943afa0d416ef2de18
+# Starting compiling Unity.Subsystem.Registration.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-97983a4bb9bab2e42a4250a7ae7fadb3
+# Starting compiling Unity.InputSystem.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-6b3b0b10c44d5a4439d1372ba2458039
+# Starting compiling UnityEngine.SpatialTracking.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-722b866794519eb4ebd68197a3ccd16c
+# Starting compiling Unity.ProBuilder.Poly2Tri.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-e4502f0082c837047a09af2f4184d3ae
+# Starting compiling Unity.ProBuilder.KdTree.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-9edf90583d56ef04db55310ecc1f261d
+# Starting compiling Unity.ProBuilder.Stl.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-65a2b5ed0d4c76f4392dcb4f64a15fe2
+# Starting compiling Unity.XR.Management.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-f28252b54949e3649875ea212cac58ad
+# Starting compiling UnityEngine.XR.LegacyInputHelpers.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-34fbfe8fb1e57794db9f05c7e105cdd2
+# Starting compiling Unity.ProBuilder.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-b2a962d911cfcc04fbb66c8639acc33e
+# Starting compiling Unity.XR.MockHMD.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-d4ff1c97ddfdf3d4d98b1482a0e0eead
+# Starting compiling Unity.XR.CoreUtils.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-ac5e27f38143b6e4fa22daefd4d13a3b
+# Starting compiling Unity.XR.OpenXR.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-582354af9af10f940811205188460c33
+# Starting compiling Unity.XR.Oculus.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-4c0f63fdca3975948b7d5f59a0259cee
+# Starting compiling Unity.XR.Interaction.Toolkit.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-84ba7b5c0b9f2ce4e909e384f589362c
+# Starting compiling Unity.XR.OpenXR.Features.MockRuntime.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-193d24f5cbcc9d842bf81497aa103c66
+# Starting compiling Unity.XR.OpenXR.Features.MetaQuestSupport.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-a3298994c7e25d748b3acbd53f43ca8a
+# Starting compiling Unity.XR.OpenXR.Features.RuntimeDebugger.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-77e5cb1db5e068042be3714e66d81894
+# Starting compiling Unity.XR.OpenXR.Features.ConformanceAutomation.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-01e436f0645b6fc4f94d674ab7c6b102
+# Starting compiling Unity.XR.OpenXR.Features.OculusQuestSupport.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-3d4ca10d51c108b4bb3efc2cb8f3133d
+# Starting compiling Assembly-CSharp.dll
+D:\UnityInstallations\2020.3.48f1\Editor\Data\Tools\RoslynScripts\unity_csc.bat /noconfig @Temp/UnityTempFile-c68ed6df41a2f2747abe03b045a2e7e3
