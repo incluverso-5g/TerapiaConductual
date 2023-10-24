@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 1c9bd850ed0a0ad489ac7a2be6b44104
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - barandilla1: {fileID: 3240676165712713804, guid: abf95aa9222ee2b4a87234160e94d948, type: 3}
+  - barandilla2: {fileID: 7630060039584981207, guid: 3183a5acae06cd2429630d8654f7c07d, type: 3}
+  - barandilla3: {fileID: 8920616749643154231, guid: d3610e903f6ae5541808e9b60062b369, type: 3}
+  - barandilla4: {fileID: 8910369091761968162, guid: 333bca4bf5d33d44e9660b27d13367f3, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

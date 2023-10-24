@@ -1,0 +1,17 @@
+diff a/Assembly-CSharp-Editor.csproj b/Assembly-CSharp-Editor.csproj	(rejected hunks)
+@@ -57,15 +57,6 @@
+   </ItemGroup>
+   <ItemGroup>
+     <Compile Include="Assets\EscalatorPro\Script\Editor\EscalatorProEditor.cs" />
+-    <Compile Include="Assets\Oculus\SampleFramework\Usage\OVROverlayCanvas\Editor\OVROverlayCanvasEditor.cs" />
+-    <Compile Include="Assets\Oculus\SampleFramework\Editor\BuildSamples.cs" />
+-    <Compile Include="Assets\Oculus\SampleFramework\Editor\OculusSampleFrameworkUtil.cs" />
+-    <Compile Include="Assets\Oculus\SampleFramework\Core\Gradle\Editor\Utils.cs" />
+-    <Compile Include="Assets\Oculus\SampleFramework\Editor\BuildAssetPackages.cs" />
+-    <Compile Include="Assets\Oculus\SampleFramework\Core\Firebase\Editor\FirebaseEnabler.cs" />
+-    <Compile Include="Assets\Oculus\SampleFramework\Core\Video\Editor\AndroidVideoEditorUtil.cs" />
+-    <Compile Include="Assets\Oculus\SampleFramework\Core\Locomotion\Scripts\Editor\TeleportTransitionWarpInspector.cs" />
+-    <Compile Include="Assets\Oculus\SampleFramework\Core\Video\Editor\MediaPlayerImageEditor.cs" />
+   </ItemGroup>
+   <ItemGroup>
+     <Reference Include="UnityEngine">

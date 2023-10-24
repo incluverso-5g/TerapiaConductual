@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/CapsuleColliderMovement.cs.meta
+guid: 8e417ff08cbcb6549909e8f2945efe00
+========
+guid: cda6aee7f7301f34d88ea873bdf0e310
+>>>>>>>> parent of 7e93e81e (no message):Assets/Oculus/Interaction/Editor/AutoWiring/InteractionAutoWiring.cs.meta
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

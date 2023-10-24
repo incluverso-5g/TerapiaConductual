@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Scripts/CambioEscena.cs.meta
+guid: 7685542e9cb819f4691d7ba3ad975243
+========
+guid: 6713358c2c4d39e4ba0eae4312ee2580
+>>>>>>>> parent of 7e93e81e (no message):Assets/Oculus/Interaction/Editor/AutoWiring/UnityObjectAddedBroadcaster.cs.meta
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -6,10 +6,12 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class CharacterMovementHelper : MonoBehaviour
 {
-    private XROrigin XROrigin;
-    private CharacterController characterController;
-    private CharacterControllerDriver driver;
-    //private CapsuleCollider capsuleColider;
+    public XROrigin XROrigin;
+    public CharacterController characterController;
+    public CharacterControllerDriver driver;
+    public CapsuleCollider colider;
+    public GameObject cameraOffset;
+
 
     private float playerSpeed = 2.0f;
     private float gravityValue = -9.81f;
@@ -21,16 +23,9 @@ public class CharacterMovementHelper : MonoBehaviour
 
 
     // Start is called before the first frame update
+
     void Start()
     {
-        XROrigin = GetComponent<XROrigin>(); //El XR Origin que hemos inicializado
-        characterController = GetComponent<CharacterController>(); //Controlador
-        driver = GetComponent<CharacterControllerDriver>(); //Controla la altura del CharacterController
-        //capsuleColider = GetComponent<CapsuleCollider>();
-
-        headsetposAnt = XROrigin.CameraInOriginSpacePos;
-        controllerposAnt = characterController.transform.position;
-        
     }
 
     // Update is called once per frame
@@ -40,32 +35,19 @@ public class CharacterMovementHelper : MonoBehaviour
     }
 
 
-    // <summary>
-    // Updates the <see cref="CharacterController.height"/> and <see cref="CharacterController.center"/>
-    // based on the camera's position.
-    // </summary>
     protected virtual void UpdateCharacterController()
     {
         if (XROrigin == null || characterController == null)
             return;
 
-        //headsetposAct = XROrigin.CameraInOriginSpacePos;
-
         var height = Mathf.Clamp(XROrigin.CameraInOriginSpaceHeight, driver.minHeight, driver.maxHeight); //Devuelve un valor en un rango entre el minimo y maximo
-        //Vector3 posXROrigin = XROrigin.transform.position;
-
-        //Vector3 move = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
-        //characterController.Move(move * playerSpeed * Time.deltaTime);
 
         Vector3 center = XROrigin.CameraInOriginSpacePos; //Coge el valor central de la camara
-        //Vector3 center = XROrigin.transform.position;
         center.y = height / 2f + characterController.skinWidth; //
 
-        //Vector3 direction = XROrigin;
-        //characterController.transform.position = center;
-        
-        characterController.height = height;
-        //capsuleColider.height = characterController.height;
+
+        characterController.height = height; //Actualizamos la altura del character controller
+        colider.height = characterController.height; //Actualizamos la altura del collider
 
         characterController.center = center;
         //capsuleColider.center = characterController.center;
@@ -80,11 +62,16 @@ public class CharacterMovementHelper : MonoBehaviour
         //Debug.Log("Centro Capsule: " + capsuleColider.center);
         //Debug.Log("Posicion Capsule: " + capsuleColider.transform.position);
 
+        characterController.center = center; //Actualizamos el centro del character controller
+        colider.center = characterController.center; //Actualizamos el centro del collider
     }
 
-    private void OnControllerColliderHit(ControllerColliderHit hit)
+
+    private void OnTriggerEnter(Collider other)
     {
         characterController.detectCollisions = true;
-        Debug.Log("Choca");
+        //Debug.Log("Choca");
+
     }
+
 }

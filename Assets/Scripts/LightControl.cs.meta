@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Scripts/LightControl.cs.meta
+guid: d18fc95b230906441b11136ce57d0f50
+========
+guid: 87e14328c5481cd458e1749181aaa1f5
+>>>>>>>> parent of 7e93e81e (no message):Assets/Oculus/Interaction/Editor/AutoWiring/AutoWiring.cs.meta
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
