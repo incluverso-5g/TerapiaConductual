@@ -10,9 +10,9 @@ public class CambioEscena : MonoBehaviour
     public string escenaACargar;
     public string escenaActual;
 
-#if UNITY_ANDROID && !UNITY_EDITOR
+//#if UNITY_ANDROID && !UNITY_EDITOR
     public InputActionReference actionRef = null;
-#endif
+//#endif
 
     void Start()
     {
@@ -22,10 +22,6 @@ public class CambioEscena : MonoBehaviour
         }
     }
 
-    private void Awake()
-    {
-        
-    }
 
     void Update()
     {
@@ -47,9 +43,10 @@ public class CambioEscena : MonoBehaviour
         //if (escenaCargada == false)
         //{
             SceneManager.LoadScene(escenaACargar);
-            SceneManager.UnloadScene(escenaActual);
+            //SceneManager.UnloadScene(escenaActual);
 
-            //StartCoroutine(SceneSwitch(escenaACargar, escenaActual));
+        //StartCoroutine(Cambio(escenaACargar, escenaActual));
+        //Debug.Log("Se va a cargar" + escenaACargar);
         //}
         //else if (escenaCargada == true)
         //{
@@ -69,6 +66,7 @@ public class CambioEscena : MonoBehaviour
         SceneManager.UnloadSceneAsync(escenaAnterior);
     }
     */
+    
 
 }
 

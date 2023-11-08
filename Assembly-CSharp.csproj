@@ -57,28 +57,121 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Samples\OpenXR Plugin\1.7.0\Meshing Subsystem Feature\FallingSphere.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\WebSocket.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\ChunkedRequestStream.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\Test\TestSocketIO.cs" />
     <Compile Include="Assets\Scripts\CharacterMovementHelper.cs" />
     <Compile Include="Assets\Scripts\VideoURLCapturas.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpListenerResponse.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\CloseStatusCode.cs" />
     <Compile Include="Assets\Samples\OpenXR Plugin\1.7.0\Intercept Feature\InterceptMessageHandler.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\ResponseStream.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\RequestStream.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\SocketIO\Ack.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\Cookie.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpBasicIdentity.cs" />
     <Compile Include="Assets\Scripts\StairVisibility.cs" />
-    <Compile Include="Assets\Scripts\VideoURL.cs" />
-    <Compile Include="Assets\Samples\OpenXR Plugin\1.7.0\Meshing Subsystem Feature\MeshingTeapotFeature.cs" />
-    <Compile Include="Assets\Scripts\CharacterMovementHelper2.cs" />
+    <Compile Include="Assets\CharacterControllerMovement.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\AuthenticationSchemes.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\AuthenticationResponse.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpListener.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\HandshakeBase.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\SocketIO\SocketIOException.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\ListenerAsyncResult.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\AuthenticationChallenge.cs" />
+    <Compile Include="Assets\PlayerMovement.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Mask.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\WebSockets\HttpListenerWebSocketContext.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpListenerException.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\SocketIO\Packet.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpStreamAsyncResult.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\AuthenticationBase.cs" />
     <Compile Include="Assets\Scripts\SceneSwitch.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\WebSocketException.cs" />
     <Compile Include="Assets\Samples\OpenXR Plugin\1.7.0\Intercept Feature\InterceptCreateSessionFeature.cs" />
-    <Compile Include="Assets\Scripts\LightControl.cs" />
-    <Compile Include="Assets\EscalatorPro\Script\Runtime\EscalatorPro.cs" />
-    <Compile Include="Assets\Scripts\StairCollision.cs" />
-    <Compile Include="Assets\Samples\OpenXR Plugin\1.7.0\Meshing Subsystem Feature\MeshingBehaviour.cs" />
+    <Compile Include="Assets\altura.cs" />
+    <Compile Include="Assets\SocketIO\JSONObject\JSONTemplates.cs" />
+    <Compile Include="Assets\Scripts\EscenaCambio.cs" />
+    <Compile Include="Assets\Scripts\CubeTest.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\SocketIO\SocketIOEvent.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\ErrorEventArgs.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\AssemblyInfo.cs" />
+    <Compile Include="Assets\EscalerasMecanicas.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpListenerRequest.cs" />
+    <Compile Include="Assets\Advanced INI Parser\INIParser.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\ReadBufferState.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\Security\SslStream.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpHeaderType.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\MessageEventArgs.cs" />
+    <Compile Include="Assets\Scripts\EscalatorPro.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\WebSocketState.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\WebSockets\WebSocketContext.cs" />
     <Compile Include="Assets\LB3D\Bus\GameManager.cs" />
-    <Compile Include="Assets\CapsuleColliderMovement.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\LineState.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\HandshakeResponse.cs" />
     <Compile Include="Assets\Scripts\CambioEscena.cs" />
+    <Compile Include="Assets\StepClimbing.cs" />
     <Compile Include="Assets\LB3D\Bus\Scripts\BusControl.cs" />
-    <Compile Include="Assets\EscalatorPro\Script\Runtime\Stair.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Ext.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\PayloadData.cs" />
+    <Compile Include="Assets\Scripts\Stair.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\SocketIO\Parser.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpConnection.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\EndPointListener.cs" />
+    <Compile Include="Assets\SocketIO\JSONObject\JSONObject.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\NetworkCredential.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\CompressionMethod.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\ByteOrder.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Rsv.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpHeaderInfo.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\SocketIO\SocketPacketType.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\LogData.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\QueryStringCollection.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\InputState.cs" />
+    <Compile Include="Assets\SocketIO\JSONObject\VectorTemplates.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Fin.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpDigestIdentity.cs" />
+    <Compile Include="Assets\Scripts\VideoURL.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\CookieCollection.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Logger.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpVersion.cs" />
+    <Compile Include="Assets\Samples\OpenXR Plugin\1.7.0\Meshing Subsystem Feature\MeshingTeapotFeature.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\WebSockets\TcpListenerWebSocketContext.cs" />
+    <Compile Include="Assets\Scripts\CharacterMovementHelper2.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\WebHeaderCollection.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpListenerPrefixCollection.cs" />
+    <Compile Include="Assets\Scripts\LightControl.cs" />
+    <Compile Include="Assets\SaveMe.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\SocketIO\EnginePacketType.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\ListenerPrefix.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\HandshakeRequest.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\CloseEventArgs.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Opcode.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\ChunkStream.cs" />
+    <Compile Include="Assets\PlayerController.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\EndPointManager.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpListenerContext.cs" />
+    <Compile Include="Assets\Scripts\StairCollision.cs" />
+    <Compile Include="Assets\MainCameraMovement.cs" />
+    <Compile Include="Assets\Samples\OpenXR Plugin\1.7.0\Meshing Subsystem Feature\MeshingBehaviour.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\WebSocketFrame.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\CookieException.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\SocketIO\SocketIOComponent.cs" />
+    <Compile Include="Assets\CapsuleColliderMovement.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\WebSocketStream.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\SocketIO\Decoder.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpStatusCode.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\HttpUtility.cs" />
+    <Compile Include="Assets\SocketIO\Scripts\SocketIO\Encoder.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\Chunk.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\Net\InputChunkState.cs" />
+    <Compile Include="Assets\SocketIO\WebsocketSharp\LogLevel.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Samples\OpenXR Plugin\1.7.0\Intercept Feature\InterceptFeaturePlugin\universalwindows\arm64\InterceptFeaturePlugin.dll" />
+    <None Include="Assets\SocketIO\JSONObject\readme.txt" />
     <None Include="Assets\MeshingFeaturePlugin\universalwindows\arm64\MeshingFeaturePlugin.dll" />
+    <None Include="Assets\SocketIO\Readme.txt" />
     <None Include="Assets\Samples\OpenXR Plugin\1.7.0\Intercept Feature\InterceptFeaturePlugin\universalwindows\arm32\InterceptFeaturePlugin.dll" />
     <None Include="Assets\LB3D\Bus\Documentation.txt" />
     <None Include="Assets\Samples\OpenXR Plugin\1.7.0\Intercept Feature\InterceptFeaturePlugin\windows\x64\InterceptFeaturePlugin.dll" />
@@ -86,6 +179,7 @@
     <None Include="Assets\MeshingFeaturePlugin\universalwindows\x64\MeshingFeaturePlugin.dll" />
     <None Include="Assets\Samples\OpenXR Plugin\1.7.0\Intercept Feature\InterceptFeaturePlugin\universalwindows\x64\InterceptFeaturePlugin.dll" />
     <None Include="Assets\EscalatorPro\README.txt" />
+    <None Include="Assets\POLYGON city pack\Read_me.txt" />
     <None Include="Assets\MeshingFeaturePlugin\universalwindows\arm32\MeshingFeaturePlugin.dll" />
   </ItemGroup>
   <ItemGroup>
@@ -304,6 +398,9 @@
     </Reference>
     <Reference Include="UnityEditor.UnityConnectModule">
       <HintPath>D:\UnityInstallations\2020.3.48f1\Editor\Data\Managed\UnityEngine\UnityEditor.UnityConnectModule.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Cecil">
+      <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@1.10.1\Mono.Cecil.dll</HintPath>
     </Reference>
     <Reference Include="netstandard">
       <HintPath>D:\UnityInstallations\2020.3.48f1\Editor\Data\NetStandard\ref\2.0.0\netstandard.dll</HintPath>
@@ -659,6 +756,9 @@
     <Reference Include="com.unity.quicksearch">
       <HintPath>Library\ScriptAssemblies\com.unity.quicksearch.dll</HintPath>
     </Reference>
+    <Reference Include="com.unity.multiplayer-hlapi.Editor">
+      <HintPath>Library\ScriptAssemblies\com.unity.multiplayer-hlapi.Editor.dll</HintPath>
+    </Reference>
     <Reference Include="Unity.TextMeshPro.Editor">
       <HintPath>Library\ScriptAssemblies\Unity.TextMeshPro.Editor.dll</HintPath>
     </Reference>
@@ -710,6 +810,9 @@
     <Reference Include="UnityEngine.SpatialTracking">
       <HintPath>Library\ScriptAssemblies\UnityEngine.SpatialTracking.dll</HintPath>
     </Reference>
+    <Reference Include="com.unity.multiplayer-weaver.Editor">
+      <HintPath>Library\ScriptAssemblies\com.unity.multiplayer-weaver.Editor.dll</HintPath>
+    </Reference>
     <Reference Include="UnityEngine.UI">
       <HintPath>Library\ScriptAssemblies\UnityEngine.UI.dll</HintPath>
     </Reference>
@@ -722,11 +825,14 @@
     <Reference Include="Unity.XR.OpenVR.Editor">
       <HintPath>Library\ScriptAssemblies\Unity.XR.OpenVR.Editor.dll</HintPath>
     </Reference>
-    <Reference Include="Unity.XR.CoreUtils.Editor">
-      <HintPath>Library\ScriptAssemblies\Unity.XR.CoreUtils.Editor.dll</HintPath>
+    <Reference Include="com.unity.multiplayer-hlapi.Runtime">
+      <HintPath>Library\ScriptAssemblies\com.unity.multiplayer-hlapi.Runtime.dll</HintPath>
     </Reference>
     <Reference Include="Unity.XR.MockHMD">
       <HintPath>Library\ScriptAssemblies\Unity.XR.MockHMD.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.XR.CoreUtils.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.XR.CoreUtils.Editor.dll</HintPath>
     </Reference>
     <Reference Include="Unity.ProBuilder.AssetIdRemapUtility">
       <HintPath>Library\ScriptAssemblies\Unity.ProBuilder.AssetIdRemapUtility.dll</HintPath>
@@ -752,11 +858,11 @@
     <Reference Include="Unity.XR.Management">
       <HintPath>Library\ScriptAssemblies\Unity.XR.Management.dll</HintPath>
     </Reference>
-    <Reference Include="Unity.XR.OpenXR">
-      <HintPath>Library\ScriptAssemblies\Unity.XR.OpenXR.dll</HintPath>
-    </Reference>
     <Reference Include="Unity.XR.Oculus.Editor">
       <HintPath>Library\ScriptAssemblies\Unity.XR.Oculus.Editor.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.XR.OpenXR">
+      <HintPath>Library\ScriptAssemblies\Unity.XR.OpenXR.dll</HintPath>
     </Reference>
     <Reference Include="UnityEditor.SpatialTracking">
       <HintPath>Library\ScriptAssemblies\UnityEditor.SpatialTracking.dll</HintPath>

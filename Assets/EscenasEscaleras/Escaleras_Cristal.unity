@@ -97,7 +97,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: df2d95c161b015d499f988f953f46f44, type: 2}
   m_LightingSettings: {fileID: 1728924314}
 --- !u!196 &4
 NavMeshSettings:
@@ -624,8 +624,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7685542e9cb819f4691d7ba3ad975243, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  escenaACargar: EscenariosNeutros
+  escenaACargar: EscalerasMetro
   escenaActual: Escaleras_Cristal
+  actionRef: {fileID: -5982496924579745919, guid: c348712bda248c246b8c49b3db54643f, type: 3}
 --- !u!1 &170568673
 GameObject:
   m_ObjectHideFlags: 0
@@ -8020,7 +8021,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 95484555895594170, guid: 9f3d9ddf6ade643e88c0d05f2e56d438, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3109920732230797679, guid: 9f3d9ddf6ade643e88c0d05f2e56d438, type: 3}
       propertyPath: m_IsActive
@@ -11179,8 +11180,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7685542e9cb819f4691d7ba3ad975243, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  escenaACargar: EscenariosNeutros
+  escenaACargar: EscalerasMetro
   escenaActual: Escaleras_Cristal
+  actionRef: {fileID: 0}
 --- !u!114 &1519579871
 MonoBehaviour:
   m_ObjectHideFlags: 0

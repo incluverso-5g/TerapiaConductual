@@ -14,7 +14,7 @@ public class VideoURLCapturas : MonoBehaviour
     void Awake()
     {
 #if UNITY_ANDROID && !UNITY_EDITOR
-        videoUrl = new List<string>(new[] { "/sdcard/Movies/EscenariosNeutrosCortado/SalonCasa.mp4", "/sdcard/Movies/EscenariosNeutrosCortado/Montaña.mp4", "/sdcard/Movies/EscenariosNeutrosCortado/AtardecerPlaya.mp4", "/sdcard/Movies/EscenariosNeutrosCortado/MiradorTerraza.mp4" });
+        videoUrl = new List<string>(new[] { "/sdcard/Movies/VideosCapturasEscaleras/Secuencia 01.mp4", "/sdcard/Movies/VideosCapturasEscaleras/Secuencia 02.mp4", "/sdcard/Movies/VideosCapturasEscaleras/Secuencia 03.mp4"});
 
 #else
         videoUrl = new List<string>(new[] { "C:/Users/mgm/Downloads/ffmpeg-2023-09-07-git-9c9f48e7f2-essentials_build/ffmpeg-2023-09-07-git-9c9f48e7f2-essentials_build/bin/VideosCapturasEscaleras/Secuencia 01.mp4" });
