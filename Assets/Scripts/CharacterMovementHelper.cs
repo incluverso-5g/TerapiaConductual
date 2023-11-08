@@ -12,7 +12,7 @@ public class CharacterMovementHelper : MonoBehaviour
     public CapsuleCollider colider;
     public GameObject cameraOffset;
 
-
+    Vector3 moveVector;
     private float playerSpeed = 2.0f;
     private float gravityValue = -9.81f;
 
@@ -39,6 +39,11 @@ public class CharacterMovementHelper : MonoBehaviour
     {
         if (XROrigin == null || characterController == null)
             return;
+
+        moveVector = Vector3.zero;
+        if (characterController.isGrounded) {
+            moveVector += Physics.gravity;
+        }
 
         var height = Mathf.Clamp(XROrigin.CameraInOriginSpaceHeight, driver.minHeight, driver.maxHeight); //Devuelve un valor en un rango entre el minimo y maximo
 

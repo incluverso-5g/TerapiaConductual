@@ -14,7 +14,7 @@ public class LightControl : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKey(KeyCode.D)) {
+        if (Input.GetKey(KeyCode.H)) {
             directionalLight.intensity += intensityChangeSpeed * Time.deltaTime;
         } else if (Input.GetKey(KeyCode.N)) {
             directionalLight.intensity -= intensityChangeSpeed * Time.deltaTime;
