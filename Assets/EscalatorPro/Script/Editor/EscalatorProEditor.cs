@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
 
-namespace EscalatorPro
+namespace EscalatorPro2
 {
     [CustomEditor(typeof(EscalatorPro))]
     public class EscalatorProEditor : Editor

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace EscalatorPro
+namespace EscalatorPro2
 {
     public class EscalatorPro : MonoBehaviour
     {

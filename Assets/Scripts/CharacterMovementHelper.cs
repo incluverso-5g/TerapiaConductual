@@ -6,21 +6,10 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class CharacterMovementHelper : MonoBehaviour
 {
-    public XROrigin XROrigin;
+    public OVRCameraRig XROrigin;
+    //public GameObject XROrigin;
     public CharacterController characterController;
     public CharacterControllerDriver driver;
-    public CapsuleCollider colider;
-    public GameObject cameraOffset;
-
-    Vector3 moveVector;
-    private float playerSpeed = 2.0f;
-    private float gravityValue = -9.81f;
-
-    private Vector3 headsetposAnt;
-    private Vector3 headsetposAct;
-    private Vector3 controllerposAnt;
-    private Vector3 controllerposAct;
-
 
     // Start is called before the first frame update
 
@@ -40,20 +29,12 @@ public class CharacterMovementHelper : MonoBehaviour
         if (XROrigin == null || characterController == null)
             return;
 
-        moveVector = Vector3.zero;
-        if (characterController.isGrounded) {
-            moveVector += Physics.gravity;
-        }
+        var height = Mathf.Clamp(XROrigin.transform.position.y, driver.minHeight, driver.maxHeight); //Devuelve un valor en un rango entre el minimo y maximo
 
-        var height = Mathf.Clamp(XROrigin.CameraInOriginSpaceHeight, driver.minHeight, driver.maxHeight); //Devuelve un valor en un rango entre el minimo y maximo
-
-        Vector3 center = XROrigin.CameraInOriginSpacePos; //Coge el valor central de la camara
+        Vector3 center = XROrigin.transform.position; //Coge el valor central de la camara
         center.y = height / 2f + characterController.skinWidth; //
 
-
         characterController.height = height; //Actualizamos la altura del character controller
-        colider.height = characterController.height; //Actualizamos la altura del collider
-
         characterController.center = center;
         //capsuleColider.center = characterController.center;
         //capsuleColider.transform.position = characterController.center;
@@ -68,15 +49,6 @@ public class CharacterMovementHelper : MonoBehaviour
         //Debug.Log("Posicion Capsule: " + capsuleColider.transform.position);
 
         characterController.center = center; //Actualizamos el centro del character controller
-        colider.center = characterController.center; //Actualizamos el centro del collider
-    }
-
-
-    private void OnTriggerEnter(Collider other)
-    {
-        characterController.detectCollisions = true;
-        //Debug.Log("Choca");
 
     }
-
 }

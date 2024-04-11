@@ -6,29 +6,89 @@ using SocketIO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
+using UnityEditor;
+using UnityEngine.UI;
+using EscalatorPro2;
+using BusControl2;
 
 
-public class CubeTest: MonoBehaviour
+public class CubeTest : MonoBehaviour
 {
     SocketIOComponent socket;
     JSONObject joinMsg;
 
     public string ini_file = "TerapiaEscaleras.ini";
     public string device = "hmd_generic";
-    public string socketio_uri = "ws://138.4.33.114:3000/socket.io/?EIO=4&transport=websocket";
+    public string socketio_uri = "ws://192.168.1.242:3000/socket.io/?EIO=4&transport=websocket";
     public bool socketio_enable = true;
 
-    public string escena = "EscenariosNeutros";
+    private string escena = "EscenariosNeutros";
 
-    public string videoUrl = "AtardecerPlaya.mp4";
-    public VideoPlayer videoPlayer;
-
-    public string test_tag = "";
-    public string uri = "";
-    public string user_id = "";
-    public string status = "idle";
+    private string test_tag = "";
+    private string uri = "";
+    private string user_id = "";
+    private string NSession = "";
+    private string Mano = "";
+    private string tiempo_votacion = "";
+    private string status = "idle";
+    private string OffloadingIP;
+    public CamPublisher CamPublisher;
+    public CamSubscriber CamSubscriber;
+    LogSaver LogComponent;
 
     bool started = false;
+
+    public GameObject OVROrigin;
+    public OVRCameraRig cameraRig;
+    public GameObject trackingSpace;
+    public GameObject XRRig;
+    public Material planoBase;
+
+    //Para la musica relajante
+    public AudioSource musicaRelajante;
+    public AudioClip pistaRelajante;
+    public AudioClip pistaLluvia;
+    public AudioSource audioInstrucciones;
+    public AudioClip pistaInstrucciones1;
+    public AudioClip pistaInstrucciones2;
+    public AudioClip pistaInstrucciones3;
+    public AudioClip pistaInstrucciones4;
+    public AudioClip pistaInstrucciones5;
+    public AudioSource audioInstruccionesFinales;
+
+    //Dentro de la escena EscenariosNeutros
+    public string videoUrl = "";
+    public VideoPlayer videoPlayer;
+    public RenderTexture escenariosNeutrosRenderer;
+    public Material materialVideosNeutros;
+
+    //public VideoPlayer videoPlayerCapturas;
+    public RenderTexture videoCapturasRenderer;
+    public Material materialCapturas;
+
+    //Para el fade in/out
+    private float velocidadFade = 0.7f;
+    public Material materialFadeInOut;
+    private float tiempoDeFade = 4f;
+
+    //Dentro de la escena Escaleras_Cristal
+    public Material materialEscalera;
+    private float VelocidadCambioTransparencia = 0.1f;
+    public GameObject[] barandillas;
+
+    //Dentro de las escaleras mecanicas
+    public GameObject[] escalerasMecanicas;
+    public GameObject[] escalerasMecanicasBajada;
+    public EscalatorPro script;
+    public AudioSource audioSourceMec;
+    public AudioClip audioClipMec;
+    //public AudioClip audioRelajante;
+
+    //Para las escaleras bus
+    public BusControl scriptBus;
+    public GameObject[] bus;
+
+    public Quaternion rotation3;
 
     void Awake()
     {
@@ -41,6 +101,23 @@ public class CubeTest: MonoBehaviour
             socket.url = socketio_uri;
         joinMsg = new JSONObject(JSONObject.Type.OBJECT);
         joinMsg.AddField("group", device);
+        videoPlayer.prepareCompleted += IsPreparedPLayIt;
+
+        CamPublisher.ip = OffloadingIP;
+        CamSubscriber.ip = OffloadingIP;
+
+        //Para Escena_Cristal
+        Color colorEscalera = materialEscalera.color;
+        colorEscalera.a = 1f;
+        
+        LogComponent = this.gameObject.GetComponent<LogSaver>();
+
+        //Para Fade in/out
+        Color colorBoxFade = materialFadeInOut.color;
+        Vector4 color = new Color(0f, 0f, 0f, -10f);
+        materialFadeInOut.SetColor("_EmissionColor", color);
+        //colorBoxFade.a = 0f;
+        //materialFadeInOut.color = colorBoxFade;
     }
 
     void LateStart()
@@ -48,11 +125,12 @@ public class CubeTest: MonoBehaviour
         if (started)
             return;
         started = true;
+        CamPublisher.ip = OffloadingIP;
+        CamSubscriber.ip = OffloadingIP;
 
         if (socketio_enable)
         {
             Debug.Log("Connecting to SocketIO at " + socketio_uri);
-
             socket.On("open", onOpen);
             socket.On("dr_command", onDrCommand);
             socket.Connect();
@@ -60,16 +138,15 @@ public class CubeTest: MonoBehaviour
         else
         {
             Debug.Log("Launching escene");
-            
+
 #if UNITY_ANDROID && !UNITY_EDITOR
                 Debug.Log("Entra en cambio de escena");
                 uri = escena;
 #else
-                uri = "D:/mgm/ModelosEscalera/Assets/EscenasEscaleras/" + escena;
+        uri = "D:/mgm/ModelosEscalera/Assets/EscenasEscaleras/" + escena;
 #endif
             launchUri();
         }
-
     }
 
     // Update is called once per frame
@@ -78,17 +155,19 @@ public class CubeTest: MonoBehaviour
         if (!started)
             LateStart();
     }
-
-
+    void IsPreparedPLayIt(VideoPlayer vp)
+    {
+        vp.Play();
+    }
     private void ReadConfigFile()
     {
 
 #if UNITY_ANDROID && !UNITY_EDITOR
         ini_file = Application.persistentDataPath + "/"+ini_file;
 #else
-        ini_file = "D:/mgm/Miro360/" + ini_file;
+        ini_file = "C:/Users/Incluverso/Documents/" + ini_file;
 #endif
-        
+
         Debug.Log("Reading config file " + ini_file);
 
         //Open ini file
@@ -98,17 +177,23 @@ public class CubeTest: MonoBehaviour
         device = ini.ReadValue("SocketIO", "device", device);
         socketio_uri = ini.ReadValue("SocketIO", "uri", socketio_uri);
         socketio_enable = ini.ReadValue("SocketIO", "enable", socketio_enable);
-
+        OffloadingIP = ini.ReadValue("Offloading", "ip", OffloadingIP);
         test_tag = ini.ReadValue("Defaults", "tag", test_tag);
         user_id = ini.ReadValue("Defaults", "user_id", user_id);
-        //playlist = ini.ReadValue("Defaults", "playlist", playlist);
+        NSession = ini.ReadValue("Defaults", "nsession", NSession);
+        Mano = ini.ReadValue("Defaults", "mano", Mano);
+        tiempo_votacion = ini.ReadValue("Defaults", "tiempo_votacion", tiempo_votacion);
+        
+        GetComponent<LogSaver>().UserId = user_id;
+        GetComponent<LogSaver>().NSession = NSession;
+        GetComponent<LogSaver>().Mano = Mano;
+        GetComponent<LogSaver>().tiempo_votacion = tiempo_votacion;
 
         ini.Close();
     }
 
     public void join()
     {
-
         Debug.Log("Joining socket");
         socket.Emit("join", joinMsg);
     }
@@ -124,11 +209,12 @@ public class CubeTest: MonoBehaviour
     {
         Debug.Log("Receiving dr_command: " + e);
         status = "processing command"; // To be overriden if everything goes ok
-        if (e.data.HasField("tag") && e.data.HasField("uri") && e.data.HasField("user_id"))
+        if (e.data.HasField("tag") && e.data.HasField("uri"))
+        //&& e.data.HasField("user_id")
         {
             test_tag = e.data.GetField("tag").str;
             uri = e.data.GetField("uri").str;
-            user_id = e.data.GetField("user_id").str;
+            //user_id = e.data.GetField("user_id").str;
             launchUri();
         }
         reportStatus();
@@ -136,26 +222,574 @@ public class CubeTest: MonoBehaviour
 
     public void launchUri()
     {
-            if (uri.EndsWith(".mp4"))
+        Debug.Log("Entra en launch Uri");
+
+        if (uri.EndsWith(".mp4")) //CAMBIO DE VIDEO
+        {
+            //CambioVideo(uri);
+            StartCoroutine(FadeAndLoadVideo(uri));
+        }
+        else if (uri == "+" || uri == "-") //CAMBIO TRANSPARENCIA DE ESCALERAS
+        {
+            CambioTransparencia(uri);
+        }
+        else if (uri == "true" || uri == "false") //PARA LA BARANDILLA
+        {
+            ActivarDesactivarBarandilla(uri);
+        }
+        else if (uri == "trueAudio" || uri == "falseAudio") //ACTIVAR O DESACTIVAR AUDIO ESCENARIOSNEUTROS
+        {
+            ActivarDesactivarAudioVideosNeutros(uri);
+        }
+        else if (uri.Contains("volume")) //CAMBIAR VOLUMEN
+        {
+            AjustarVolumen(uri);
+        }
+        else if (uri == "Poner en movimiento" || uri == "Parar")
+        {
+            if (SceneManager.GetActiveScene().name == "EscalerasMetro" || SceneManager.GetActiveScene().name == "EscalerasMetroBajada")
             {
-                Debug.Log("Launching video" + uri);
+                ControlEscalerasMecanicas(uri);
+            }
+        }
+        else if (uri == "trueAudioMec" || uri == "falseAudioMec" || uri.Contains("AudioMec"))
+        {
+            ActivarDesactivarAudioClip(uri);
+        }
+        else if (uri == "reiniciarPos" || uri == "girar90" || uri == "girar180" || uri == "girarmenos90") {
+            ReiniciarPos(uri);
+        }
+        else if (uri == "trueAudioRelajante" || uri == "falseAudioRelajante" || uri.Contains("AudioRelajante") || uri == "reproducirMusicaRelajante") {
+            ActivarDesactivarAudioClip(uri);
+        }
+        else if (uri == "trueAudioInstrucciones" || uri == "falseAudioInstrucciones" || uri.Contains("AudioInstrucciones") || uri == "reproducirAudiosInstrucciones")
+        {
+            ActivarDesactivarAudioClip(uri);
+        }
+        else if (uri == "trueInstruccionesFinales" || uri == "falseInstruccionesFinales" || uri.Contains("InstruccionesFinales") || uri == "reproducirInstruccionesFinales") 
+        {
+            ActivarDesactivarAudioClip(uri);
+        }
+        else if (uri == "Abrir Puertas Bus" || uri == "Cerrar Puertas Bus") 
+        {
+            AbrirCerrarPuertas(uri);
+        }
+        else if (uri == "MasAltura" || uri == "MenosAltura") {
+            CambiarAltura(uri);
+        }
+        else if (uri.Contains("pistaRelajante") || uri.Contains("pistaInstrucciones")) {
+            SeleccionarAudio(uri);
+        }
+        else //FADE IN/OUT EN CAMBIO DE ESCENA
+        {
+            if (uri == "trueVotacion")
+            {
+                SceneManager.LoadScene("Votacion", LoadSceneMode.Additive);
+            } 
+            else if (uri == "falseVotacion")
+            {
+                SceneManager.UnloadSceneAsync("Votacion");
+            }
+            else 
+            {
+                StartCoroutine(FadeAndLoadScene(uri));
+            } 
+        }
+    }
+
+    public void SeleccionarAudio(string uri) 
+    {
+        if (uri.Contains("pistaRelajante")) 
+        {
+            uri = uri.Replace("pistaRelajante", "");
+            if (uri == "Pista 1")
+            {
+                LogComponent.SetLogEvent("Pista relajante: " + uri);
+                musicaRelajante.clip = pistaRelajante;
+            }
+            else if (uri == "Lluvia") {
+                LogComponent.SetLogEvent("Pista relajante: " + uri);
+                musicaRelajante.clip = pistaLluvia;
+            }
+        } 
+        else if (uri.Contains("pistaInstrucciones")) 
+        {
+            uri = uri.Replace("pistaInstrucciones", "");
+            if (uri == "Tecnica respiracion")
+            {
+                LogComponent.SetLogEvent("Pista con instrucciones: " + uri);
+                audioInstrucciones.clip = pistaInstrucciones1;
+                audioInstrucciones.loop = true;
+            }
+            else if (uri == "Respiracion consciente 1")
+            {
+                LogComponent.SetLogEvent("Pista con instrucciones: " + uri);
+                audioInstrucciones.clip = pistaInstrucciones2;
+                audioInstrucciones.loop = true;
+            }
+            else if (uri == "Respiracion consciente 2")
+            {
+                LogComponent.SetLogEvent("Pista con instrucciones: " + uri);
+                audioInstrucciones.clip = pistaInstrucciones3;
+                audioInstrucciones.loop = true;
+            }
+            else if (uri == "Pregunta 1")
+            {
+                LogComponent.SetLogEvent("Pista con instrucciones: " + uri);
+                audioInstrucciones.clip = pistaInstrucciones4;
+                audioInstrucciones.loop = false;
+            } 
+            else if (uri == "Pregunta 2") 
+            {
+                LogComponent.SetLogEvent("Pista con instrucciones: " + uri);
+                audioInstrucciones.clip = pistaInstrucciones5;
+                audioInstrucciones.loop = false;
+                
+            }
+            audioInstrucciones.Play();
+        }
+    }
+
+    public void CambiarAltura(string uri)
+    {
 #if UNITY_ANDROID && !UNITY_EDITOR
-            videoPlayer.url = "/sdcard/Movies/EscenariosNeutrosCortado/" + uri;
+        if (uri == "MasAltura") {
+            OVROrigin.transform.position = new Vector3(OVROrigin.transform.position.x, (float)(OVROrigin.transform.position.y + 0.1), OVROrigin.transform.position.z);
+        } else if (uri == "MenosAltura") {
+            OVROrigin.transform.position = new Vector3(OVROrigin.transform.position.x, (float)(OVROrigin.transform.position.y - 0.1), OVROrigin.transform.position.z);
+        }
+#endif
+    }
+
+    public void AbrirCerrarPuertas(string uri)
+    {
+        bus = GameObject.FindGameObjectsWithTag("Autobus");
+        BusControl scriptBus = bus[0].GetComponent<BusControl>();
+
+        if (uri == "Abrir Puertas Bus")
+        {
+            LogComponent.SetLogEvent("BusDoorOpen");
+            scriptBus.Open(true);
+        }
+        else if (uri == "Cerrar Puertas Bus")
+        {
+            LogComponent.SetLogEvent("BusDoorClose");
+            scriptBus.Open(false);
+        }
+    }
+
+    public void ReiniciarPos(string uri) 
+    {
+//#if UNITY_ANDROID && !UNITY_EDITOR
+        rotation3 = cameraRig.trackingSpace.transform.rotation;
+        //print("Posicion cabeza" + rotation3);
+        
+        if (uri == "reiniciarPos") 
+        {
+            trackingSpace.transform.position = new Vector3((float)0, (float)trackingSpace.transform.position.y, (float)0);
+            rotation3 = Quaternion.Euler(rotation3.x, 0, rotation3.z);
+        } 
+        else if (uri == "girar90") 
+        {
+            rotation3 = Quaternion.Euler(rotation3.x, rotation3.y + 90, rotation3.z);
+        } 
+        else if (uri == "girar180")
+        {
+            rotation3 = Quaternion.Euler(rotation3.x, rotation3.y + 180, rotation3.z);
+        }
+        else if (uri == "girarmenos90") 
+        {
+            rotation3 = Quaternion.Euler(rotation3.x, rotation3.y - 90, rotation3.z);
+        }
+
+        trackingSpace.transform.rotation = rotation3;
+//#endif
+
+        /*
+#if UNITY_ANDROID && !UNITY_EDITOR
+        Quaternion rotation3 = trackingSpace.transform.rotation;
+        trackingSpace.transform.position = new Vector3((float)0, (float)trackingSpace.transform.position.y, (float)0);
+        rotation3.y =  0;
+        trackingSpace.transform.rotation = rotation3;
 #else
+        //Quaternion rotation2 = XRRig.transform.rotation;
+        //XRRig.transform.position = new Vector3(0, XRRig.transform.position.y, 0);
+        //rotation2.y = 0;
+        //XRRig.transform.rotation = rotation2;
+#endif
+        */
+    }
+
+    public void ActivarDesactivarAudioClip(string uri) 
+    {
+        //if (SceneManager.GetActiveScene().name == "EscalerasMetro" || SceneManager.GetActiveScene().name == "EscalerasMetroBajada")
+        //{
+            //audioSource.clip = audioClipMec;
+
+            if (uri == "trueAudioMec")
+            {
+                LogComponent.SetLogEvent("AudioOn_Mec");
+                audioSourceMec.mute = false;
+                audioSourceMec.Play();
+            }
+            else if (uri == "falseAudioMec")
+            {
+                LogComponent.SetLogEvent("AudioOff_Mec");
+                audioSourceMec.Pause();
+                audioSourceMec.mute = true;
+            }
+            else if (uri.Contains("AudioMec"))
+            {
+                uri = uri.Replace("AudioMec", "");
+                audioSourceMec.volume = float.Parse(uri);
+            }
+        //}
+
+        if (uri == "trueAudioRelajante")
+        {
+            LogComponent.SetLogEvent("AudioOn_Relajante");
+            musicaRelajante.mute = false;
+            musicaRelajante.Play();
+        }
+        else if (uri == "falseAudioRelajante")
+        {
+            LogComponent.SetLogEvent("AudioOff_Relajante");
+            musicaRelajante.Pause();
+            musicaRelajante.mute = true;
+        }
+        else if (uri == "reproducirMusicaRelajante") {
+            musicaRelajante.Stop();
+            musicaRelajante.Play();
+        }
+        else if (uri.Contains("AudioRelajante"))
+        {
+            uri = uri.Replace("AudioRelajante", "");
+            musicaRelajante.volume = float.Parse(uri);
+        }
+        else if (uri == "trueAudioInstrucciones")
+        {
+            LogComponent.SetLogEvent("AudioOn_Instrucciones");
+            audioInstrucciones.mute = false;
+            audioInstrucciones.Play();
+        }
+        else if (uri == "falseAudioInstrucciones")
+        {
+            LogComponent.SetLogEvent("AudioOff_Instrucciones");
+            audioInstrucciones.Pause();
+            audioInstrucciones.mute = true;
+        }
+        else if (uri == "reproducirAudiosInstrucciones")
+        {
+            audioInstrucciones.Stop();
+            audioInstrucciones.Play();
+        }
+        else if (uri.Contains("AudioInstrucciones")) {
+            uri = uri.Replace("AudioInstrucciones", "");
+            audioInstrucciones.volume = float.Parse(uri);
+        }
+        else if (uri == "trueInstruccionesFinales")
+        {
+            LogComponent.SetLogEvent("AudioOn_Instrucciones_Finales");
+            audioInstruccionesFinales.mute = false;
+            audioInstruccionesFinales.Play();
+        }
+        else if (uri == "falseInstruccionesFinales")
+        {
+            LogComponent.SetLogEvent("AudioOff_Instrucciones_Finales");
+            audioInstruccionesFinales.Pause();
+            audioInstruccionesFinales.mute = true;
+        }
+        else if (uri == "reproducirInstruccionesFinales")
+        {
+            audioInstruccionesFinales.Stop();
+            audioInstruccionesFinales.Play();
+        }
+        else if (uri.Contains("InstruccionesFinales"))
+        {
+            uri = uri.Replace("InstruccionesFinales", "");
+            audioInstruccionesFinales.volume = float.Parse(uri);
+        }
+    }
+
+    public void ControlEscalerasMecanicas(string uri)
+    {
+        escalerasMecanicas = GameObject.FindGameObjectsWithTag("EscalerasMecanicas");
+
+        EscalatorPro script = escalerasMecanicas[0].GetComponent<EscalatorPro>();
+
+        if (uri == "Poner en movimiento") 
+        {
+            LogComponent.SetLogEvent("StairsMecMovementOn");
+            script.stopped = false;
+        }
+        else if (uri == "Parar")
+        {
+            LogComponent.SetLogEvent("StairsMecMovementOff");
+            script.stopped = true;
+        }
+    }
+
+    public void CambioEscena(string uri)
+    {
+        Debug.Log("Launching: " + test_tag + " --> " + uri);
+        LogComponent.SetLogState(uri);
+        if (uri == "EscenariosNeutros")
+        {
+            videoPlayer.targetTexture = escenariosNeutrosRenderer;
+            SceneManager.LoadScene(uri);
+        }
+        else if (uri == "CapturasEscaleras")
+        {
+            videoPlayer.targetTexture = videoCapturasRenderer;
+            SceneManager.LoadScene(uri);
+        }
+        /*else if (uri == "EscalerasGrises" || uri == "EscalerasGrisesBajada" || uri == "EscalerasNaranjas" || uri == "EscalerasNaranjasBajada") {
+            SceneManager.LoadScene(uri);
+        }*/
+        else
+        {
+            SceneManager.LoadScene(uri);
+        }
+        status = "ok";
+    }
+
+    private IEnumerator FadeAndLoadScene(string uri)
+    {
+        materialFadeInOut.EnableKeyword("_EMISSION");
+
+        Vector4 color = new Color(0f, 0f, 0f, -10f);
+        materialFadeInOut.SetColor("_EmissionColor", color);
+
+        // Fade In
+        while (color.x < 1.2f)
+        {
+            color.x += velocidadFade * Time.deltaTime;
+            color.y += velocidadFade * Time.deltaTime;
+            color.z += velocidadFade * Time.deltaTime;
+            materialFadeInOut.SetColor("_EmissionColor", color);
+            //Debug.Log("Color emission: "+materialFadeInOut.GetColor("_EmissionColor"));
+            yield return null;
+        }
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+        Quaternion rotation2 = OVROrigin.transform.rotation;
+        rotation2.y = 0;
+        OVROrigin.transform.rotation = rotation2;
+#else
+        Quaternion rotation2 = XRRig.transform.rotation;
+        rotation2.y = 0;
+        XRRig.transform.rotation = rotation2;
+#endif
+        Debug.Log("Entra cambio de escena");
+       
+        CambioEscena(uri);
+
+        // Fade Out
+        while (color.x > 0f)
+        {
+            color.x -= velocidadFade * Time.deltaTime;
+            color.y -= velocidadFade * Time.deltaTime;
+            color.z -= velocidadFade * Time.deltaTime;
+            materialFadeInOut.SetColor("_EmissionColor", color);
+            yield return null;
+        }
+    }
+
+    private IEnumerator FadeAndLoadVideo(string uri)
+    {
+        materialFadeInOut.EnableKeyword("_EMISSION");
+
+        Vector4 color = new Color(0f, 0f, 0f, -10f);
+        materialFadeInOut.SetColor("_EmissionColor", color);
+
+        // Fade In
+        while (color.x < 2.55f)
+        {
+            color.x += velocidadFade * Time.deltaTime;
+            color.y += velocidadFade * Time.deltaTime;
+            color.z += velocidadFade * Time.deltaTime;
+            materialFadeInOut.SetColor("_EmissionColor", color);
+            yield return null;
+        }
+
+        print("Entro antes del if");
+        if (uri == "SalonCasa.mp4" || uri == "Playa2.mp4" || uri == "AtardecerPlaya.mp4" || uri == "Montana.mp4") 
+        {
+            print("Entro al if del video");
+            CambioEscena("EscenariosNeutros");
+        }
+        else 
+        {
+            CambioEscena("CapturasEscaleras");
+        }
+        
+
+        CambioVideo(uri);
+
+        while (videoPlayer.isPlaying == false)
+            yield return null;
+
+        while (color.x > 0f)
+        {
+            color.x -= velocidadFade * Time.deltaTime;
+            color.y -= velocidadFade * Time.deltaTime;
+            color.z -= velocidadFade * Time.deltaTime;
+            materialFadeInOut.SetColor("_EmissionColor", color);
+            yield return null;
+        }
+    }
+
+    public void CambioVideo(string uri)
+    {
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+        Quaternion rotation = OVROrigin.transform.rotation;
+#else
+        Quaternion rotation = XRRig.transform.rotation;
+#endif
+        videoPlayer.Stop();
+        Debug.Log("Launching video" + uri);
+
+        LogComponent.SetLogState(uri);
+
+        videoPlayer.url = "/sdcard/Movies/EscenariosNeutrosCortado/" + uri;
+        videoPlayer.Prepare();
+
+        /*
+        if (SceneManager.GetActiveScene().name == "EscenariosNeutros") 
+        {
+            RenderSettings.skybox = materialVideosNeutros;
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+            rotation.y = 0;
+            videoPlayer.url = "/sdcard/Movies/EscenariosNeutrosCortado/" + uri;
+            videoPlayer.Prepare();
+#else
+            rotation.y = 0;
+            XRRig.transform.rotation = rotation;
             videoPlayer.url = "C:/Users/mgm/Downloads/ffmpeg-2023-09-07-git-9c9f48e7f2-essentials_build/ffmpeg-2023-09-07-git-9c9f48e7f2-essentials_build/bin/EscenariosNeutrosCortado/" + uri;
 #endif
-            //videoPlayer.url = uri;
-            Debug.Log("URL is assigned");
-                videoPlayer.Prepare();
-                Debug.Log("URL is prepared");
-                videoPlayer.Play();
-                Debug.Log("Video is playing");
         }
-            else {
-                Debug.Log("Launching: " + test_tag + " --> " + uri);
-                SceneManager.LoadScene(uri);
-                status = "ok";
-            }     
+        else if (SceneManager.GetActiveScene().name == "CapturasEscaleras") 
+        {
+            RenderSettings.skybox = materialCapturas;
+
+            Debug.Log("Target texture is: " + videoPlayer.targetTexture);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            videoPlayer.url = "/sdcard/Movies/EscenariosNeutrosCortado/" + uri;
+            videoPlayer.Prepare();
+#else
+            videoPlayer.url = "C:/Users/mgm/Downloads/VideosCapturasEscaleras/VideosCapturasEscaleras/" + uri;
+#endif
+        }
+        */
+
+        /*if (videoPlayer.isPrepared == true) {
+            videoPlayer.Play();
+        }*/
+
+        if (uri == "Secuencia 01.mp4" || uri == "Secuencia 10.mp4" || uri == "Secuencia 11.mp4" || uri == "Secuencia 12.mp4" || uri == "Secuencia 13.mp4" || uri == "Secuencia 15.mp4")
+        {
+            rotation.y = 180;
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+            OVROrigin.transform.rotation = rotation;
+#else
+            XRRig.transform.rotation = rotation;
+#endif
+        }
+        else if (uri == "ESCALERAS_2024_3.mp4" || uri == "ESCALERAS_2024_1.mp4" || uri == "ESCALERAS_2024_4.mp4") 
+        {
+            rotation.y = -90;
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+            OVROrigin.transform.rotation = rotation;
+#else
+            XRRig.transform.rotation = rotation;
+#endif
+        }
+        else if (uri == "ESCALERAS_2024_5.mp4")
+        {
+            rotation.y = 90;
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+            OVROrigin.transform.rotation = rotation;
+#else
+            XRRig.transform.rotation = rotation;
+#endif
+        }
+        else
+        {
+            rotation.y = 0;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            OVROrigin.transform.rotation = rotation;
+#else
+            XRRig.transform.rotation = rotation;
+#endif
+        }
+    }
+
+    public void CambioTransparencia(string uri)
+    {
+        Color colorEscalera = materialEscalera.color;
+
+        if (uri == "+")
+        {
+            colorEscalera.a = Mathf.Clamp01(colorEscalera.a + VelocidadCambioTransparencia);
+            materialEscalera.color = colorEscalera;
+            //Debug.Log(colorEscalera.a);
+            
+        }
+        else if (uri == "-")
+        {
+            colorEscalera.a = Mathf.Clamp01(colorEscalera.a - VelocidadCambioTransparencia);
+            materialEscalera.color = colorEscalera;
+            //Debug.Log(colorEscalera.a);
+        }
+    }
+
+    public void ActivarDesactivarBarandilla(string uri)
+    {
+        if (SceneManager.GetActiveScene().name == "EscalerasGrises" || SceneManager.GetActiveScene().name == "EscalerasGrisesBajada" || SceneManager.GetActiveScene().name == "EscalerasNaranjas" || SceneManager.GetActiveScene().name == "EscalerasNaranjasBajada" && barandillas.Length == 0)
+        {
+            barandillas = GameObject.FindGameObjectsWithTag("Barandilla");
+        }
+
+        if (uri == "true" && barandillas[0].activeSelf == false)
+        {
+            LogComponent.SetLogEvent("BarandillasOn");
+            barandillas[0].SetActive(true);
+        }
+        else if (uri == "false" && barandillas[0].activeSelf == true)
+        {
+            LogComponent.SetLogEvent("BarandillasOff");
+            barandillas[0].SetActive(false);
+        }
+    }
+
+    public void ActivarDesactivarAudioVideosNeutros(string uri) 
+    {
+        if (SceneManager.GetActiveScene().name == "EscenariosNeutros") {
+            if (uri == "trueAudio") 
+            {
+                LogComponent.SetLogEvent("AudioOn_VideosNeutros");
+                videoPlayer.SetDirectAudioMute(0, false);
+            }
+            else if (uri == "falseAudio")
+            {
+                LogComponent.SetLogEvent("AudioOff_VideosNeutros");
+                videoPlayer.SetDirectAudioMute(0, true);
+            }
+        }
+    }
+
+    public void AjustarVolumen(string uri) 
+    {
+        if (SceneManager.GetActiveScene().name == "EscenariosNeutros")
+        {
+            uri = uri.Replace("volume", "");
+            videoPlayer.SetDirectAudioVolume(0, float.Parse(uri));
+        }
     }
 
     public void reportStatus()
@@ -170,3 +804,4 @@ public class CubeTest: MonoBehaviour
         socket.Emit("dr_status", reportMsg);
     }
 }
+

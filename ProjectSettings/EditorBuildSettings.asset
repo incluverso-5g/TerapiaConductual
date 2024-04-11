@@ -5,18 +5,6 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/BasicVRMockHMD.unity
-    guid: 59e5daca48ff1dc4899db1e2b8c137df
-  - enabled: 0
-    path: Assets/Loading scene/Escaleras_Dentro.unity
-    guid: c0a7b238118ebb645a34b0e746fbb00b
-  - enabled: 0
-    path: Assets/Loading scene/Escaleras_Dentro_Osc.unity
-    guid: 971ede3309c8b0f4eadf45f6d4c060f8
-  - enabled: 0
-    path: Assets/Loading scene/Escena2.unity
-    guid: a90368d39467e284e86300e7670e2c6d
   - enabled: 1
     path: Assets/EscenasEscaleras/EscenaBase.unity
     guid: ddfdfaa70b75be349b4dde0670d39eac
@@ -25,16 +13,34 @@ EditorBuildSettings:
     guid: 57abc266bf5fb6d43835592225d2f595
   - enabled: 1
     path: Assets/EscenasEscaleras/CapturasEscaleras.unity
-    guid: 2b14667648bffe045a81310356f0f7f7
+    guid: cd37e637c39f8124f8c84411c11beccf
   - enabled: 1
-    path: Assets/EscenasEscaleras/Escaleras_Cristal.unity
+    path: Assets/EscenasEscaleras/EscalerasGrises.unity
     guid: 412346a5ec306264b8f490d323aaf88d
-  - enabled: 0
+  - enabled: 1
+    path: Assets/EscenasEscaleras/EscalerasGrisesBajada.unity
+    guid: 3c2ad9e90bf39d341b7028be9bac90f3
+  - enabled: 1
+    path: Assets/EscenasEscaleras/EscalerasNaranjas.unity
+    guid: 08e2fc2814bc3a84290dd2d8a25d569a
+  - enabled: 1
+    path: Assets/EscenasEscaleras/EscalerasNaranjasBajada.unity
+    guid: f318e734187591c48b1750fa3ee44f07
+  - enabled: 1
     path: Assets/EscenasEscaleras/EscalerasMetro.unity
     guid: 9cf53bb085b90ad40ae090b3c696013e
-  - enabled: 0
-    path: Assets/EscenasEscaleras/EntradaMetro.unity
-    guid: d6840961d8278d34ea97885e2bd5c9d0
+  - enabled: 1
+    path: Assets/EscenasEscaleras/EscalerasMetroBajada.unity
+    guid: 7b1a1704ec201a84b9e1e98be9878870
+  - enabled: 1
+    path: Assets/EscenasEscaleras/EscalerasBus.unity
+    guid: 4d4b9bf96a60ed348810c415957087e5
+  - enabled: 1
+    path: Assets/EscenasEscaleras/EscalerasBusBajada.unity
+    guid: c24e2ec96ac3ef54c9c35081a1e8a837
+  - enabled: 1
+    path: Assets/EscenasEscaleras/Votacion.unity
+    guid: 148deefd2269b0f4e9a1c802920718a7
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 065ed37afbe8b6743aa283c6b841295b, type: 2}
     Unity.XR.OpenVR.Settings: {fileID: 11400000, guid: e670b7e8158fe62418b04e001d24c51f, type: 2}

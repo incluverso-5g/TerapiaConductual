@@ -6,6 +6,10 @@ TagManager:
   tags:
   - SamplesInfoPanel
   - RoomLight
+  - Barandilla
+  - EscalerasMecanicas
+  - Autobus
+  - CarasVotacion
   layers:
   - Default
   - TransparentFX
