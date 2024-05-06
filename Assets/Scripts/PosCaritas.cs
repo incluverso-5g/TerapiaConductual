@@ -21,11 +21,21 @@ public class PosCaritas : MonoBehaviour
         contenta = GameObject.Find("CaraContenta");
         media = GameObject.Find("CaraMedia");
         triste = GameObject.Find("CaraTriste");
+        transform.position += cam.transform.position;
 
+        Quaternion cameraRotation = cam.transform.rotation;
+        transform.rotation = cameraRotation;
+        //transform.Rotate(new Vector3(0,cam.transform.eulerAngles.y,0));
+        //transform
+        /*pos = cam.transform.position;
+        pos.z += 20.0f;
+        this.transform.position = pos;
+
+        transform.rotation = cam.transform.rotat*/
         /*
         rot_cam = cam.transform.rotation;
         this.transform.rotation = rot_cam;
-        */
+
 
         /*
         Vector3 contentaOffset = Quaternion.Euler(0, -45, 0) * cam.transform.forward * 20.0f;
@@ -51,9 +61,7 @@ public class PosCaritas : MonoBehaviour
 
     void Update()
     {
-        pos = cam.transform.position;
-        pos.z += 20.0f;
-        this.transform.position = pos;
+        
 
     }
 

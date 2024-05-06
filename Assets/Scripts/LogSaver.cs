@@ -72,7 +72,7 @@ public class LogSaver : MonoBehaviour {
             if (Event.Contains("Votado"))
             {
                 Event = Event.Replace("Votado", "");
-                sw.WriteLine(UnixTime + ",STATE," + state + ",EVENT," + "Votado," + "questionnaire, " + "SSCQE" + ", " + Event);
+                sw.WriteLine(UnixTime + ",STATE," + state + ",EVENT," + "Votado," + "questionnaire, " + "SSCQE" + Event);
             }
             else 
             {

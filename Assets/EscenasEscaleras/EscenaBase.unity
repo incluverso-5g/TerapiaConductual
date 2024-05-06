@@ -742,7 +742,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!64 &493177610
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1454,6 +1454,7 @@ GameObject:
   - component: {fileID: 632042880}
   - component: {fileID: 632042879}
   - component: {fileID: 632042881}
+  - component: {fileID: 632042882}
   m_Layer: 0
   m_Name: Object
   m_TagString: Untagged
@@ -1477,6 +1478,8 @@ MonoBehaviour:
   device: hmd_generic
   socketio_uri: ws://192.168.1.254:3000/socket.io/?EIO=4&transport=websocket
   socketio_enable: 1
+  newUri: 
+  hmd_ip: 
   CamPublisher: {fileID: 8771871057556035907}
   CamSubscriber: {fileID: 8771871057556035906}
   OVROrigin: {fileID: 6725561942188493490}
@@ -1487,12 +1490,17 @@ MonoBehaviour:
   musicaRelajante: {fileID: 1204760896}
   pistaRelajante: {fileID: 8300000, guid: deb51abd6539715488e3e87953b5b73a, type: 3}
   pistaLluvia: {fileID: 8300000, guid: 30a324b2b10846b429f46123e6cb0a2c, type: 3}
-  audioInstrucciones: {fileID: 1785355562}
+  audioInstrucciones: {fileID: 2082483912}
   pistaInstrucciones1: {fileID: 8300000, guid: 718aed28f92f9e74fb2a2ac7b486ccfa, type: 3}
   pistaInstrucciones2: {fileID: 8300000, guid: efc0e735d20f7854c92c63a447d4e87d, type: 3}
   pistaInstrucciones3: {fileID: 8300000, guid: 5ed7381098d65c6488775d469b91f49e, type: 3}
   pistaInstrucciones4: {fileID: 8300000, guid: 7f665a763854d1046a47c2e18d65b69f, type: 3}
   pistaInstrucciones5: {fileID: 8300000, guid: 56086db9246421348a5873843f8abf5a, type: 3}
+  pistaPregunta1: {fileID: 8300000, guid: 85b79cffce833974487d336c2fb7fff3, type: 3}
+  pistaPregunta2: {fileID: 8300000, guid: d1c3ba94848f89946be68035d707b883, type: 3}
+  pistaPregunta3: {fileID: 8300000, guid: 5d509272fc66ed14ca8a4fdf7bc4734c, type: 3}
+  pistaPregunta4: {fileID: 8300000, guid: 918e0e1f2e3a49746afc7751e0bc8c00, type: 3}
+  pistaPregunta5: {fileID: 8300000, guid: 43e0e423a072b724b971320150f4c1f1, type: 3}
   audioInstruccionesFinales: {fileID: 1785355562}
   videoUrl: 
   videoPlayer: {fileID: 317799033}
@@ -1502,6 +1510,7 @@ MonoBehaviour:
   materialCapturas: {fileID: 2100000, guid: bc04a279cd4373444aeb4acc717c55ad, type: 2}
   materialFadeInOut: {fileID: 2100000, guid: ad9184fafa4bfae40a94769fb4385f9d, type: 2}
   materialEscalera: {fileID: 2100000, guid: 6235c7c5960a4a547b8869bb650e441b, type: 2}
+  materialEscalerasNaranjas: {fileID: 2100000, guid: abc868a06e3e9ce48a2a4b8f014f7a6e, type: 2}
   barandillas: []
   escalerasMecanicas: []
   escalerasMecanicasBajada: []
@@ -1510,6 +1519,8 @@ MonoBehaviour:
   audioClipMec: {fileID: 8300000, guid: 6a823eb1128e1b54bae729626d364cd7, type: 3}
   scriptBus: {fileID: 0}
   bus: []
+  rayCamera: {fileID: 0}
+  recenter: {fileID: 6725561942188493491}
   rotation3: {x: 0, y: 0, z: 0, w: 0}
 --- !u!4 &632042880
 Transform:
@@ -1543,6 +1554,21 @@ MonoBehaviour:
   tiempo_votacion: 
   UserCamera: {fileID: 6706690063846958746}
   Event: none
+--- !u!114 &632042882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632042878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093316fd6ccd17b4181bfb8b18915416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Server_ip: 192.168.1.114
+  localPort: 3001
+  UriObject: {fileID: 632042878}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1895,6 +1921,102 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 0.1, y: 0.08, z: 0.04}
   m_Center: {x: -0.04, y: -0.01, z: 0}
+--- !u!1 &915914212
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 915914213}
+  - component: {fileID: 915914216}
+  - component: {fileID: 915914215}
+  - component: {fileID: 915914214}
+  m_Layer: 0
+  m_Name: TarjetCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &915914213
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915914212}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: -0.02312934, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1756063962}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &915914214
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915914212}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 0.5000001
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!23 &915914215
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915914212}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 001a7f54029a4ea47a8b537bb5050eb2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &915914216
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915914212}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &1017135132
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2816,6 +2938,50 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1756063961
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1756063962}
+  - component: {fileID: 1756063963}
+  m_Layer: 0
+  m_Name: Tarjet
+  m_TagString: TarjetPos
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1756063962
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756063961}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 915914213}
+  m_Father: {fileID: 0}
+  m_RootOrder: 9
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1756063963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756063961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef21967740a0b93438760d0913939774, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1758383065
 GameObject:
   m_ObjectHideFlags: 0
@@ -3948,6 +4114,7 @@ GameObject:
   - component: {fileID: 1017135132}
   - component: {fileID: 1017135133}
   - component: {fileID: 1017135135}
+  - component: {fileID: 6725561942188493491}
   m_Layer: 0
   m_Name: OVRCameraRigOffloading
   m_TagString: Untagged
@@ -3955,6 +4122,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6725561942188493491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6725561942188493490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc7c07f9b50ff7642ba4672d887b9f60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  head: {fileID: 6725561942188988048}
+  origin: {fileID: 6725561942188988050}
+  target: {fileID: 1756063962}
 --- !u!1 &6725561942188493492
 GameObject:
   m_ObjectHideFlags: 0

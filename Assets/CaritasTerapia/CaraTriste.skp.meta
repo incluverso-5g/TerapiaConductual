@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 925361a6f88164e44815092e0dbc999d
+guid: 297c35d673664f4498af932f32796fa2
 SketchUpImporter:
   serializedVersion: 20300
   internalIDToNameTable: []
@@ -103,8 +103,8 @@ SketchUpImporter:
   assetBundleVariant: 
   generateBackFace: 1
   mergeCoplanarFaces: 0
-  selectedNodes: 0000000001000000020000000300000004000000
+  selectedNodes: 00000000010000000200000003000000
   assetHash:
     serializedVersion: 2
-    Hash: bbde57e7325713e716fc5a5564ca1f50
+    Hash: 354d8e8ceb4e16e90a0885af2a2b7f74
   fileUnit: 0

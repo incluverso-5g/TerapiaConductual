@@ -10,54 +10,74 @@ public class SC_CircularLoading : MonoBehaviour
     [Range(0, 1)]
     public float loadingProgress = 0;
 
-    public float totalTimeToFill; // Total time to fill the radial
-    private float currentFillTime = 0; // Current time passed to fill the radial
+    public float totalTimeToFill = 5; 
+    private float currentFillTime = 0; 
 
     public bool shouldUpdate = false;
 
     public GameObject cubeTest;
     LogSaver LogComponent;
 
+    public bool votado = false;
+
     void Start()
     {
         cubeTest = GameObject.Find("Object");
         LogComponent = cubeTest.GetComponent<LogSaver>();
         currentFillTime = 0;
-        totalTimeToFill = float.Parse(LogComponent.tiempo_votacion);
+
+        if (LogComponent.tiempo_votacion != "")
+        {
+            totalTimeToFill = float.Parse(LogComponent.tiempo_votacion);
+        }
+        else 
+        {
+            totalTimeToFill = 5;
+        }
     }
 
     void Update()
     {
-        if (shouldUpdate)
+        if (votado== false) 
         {
-            if (loadingProgress < 1)
+            if (shouldUpdate)
             {
-                currentFillTime += Time.deltaTime;
-                loadingProgress = currentFillTime / totalTimeToFill;
-                Debug.Log("Loading Progress: " + loadingProgress);
-                loadingImage.fillAmount = loadingProgress;
-                if (loadingImage.fillAmount >= 0.99f) {
-                    LogComponent.SetLogEvent("Votado,"+this.name);
+                if (loadingProgress < 1)
+                {
+                    currentFillTime += Time.deltaTime;
+                    loadingProgress = currentFillTime / totalTimeToFill;
+                    //Debug.Log("Loading Progress: " + loadingProgress);
+                    loadingImage.fillAmount = loadingProgress;
+
+                    if (loadingImage.fillAmount >= 1f && votado == false)
+                    {
+                        votado = true;
+                        LogComponent.SetLogEvent("Votado," + this.name);
+                    }
+                }
+                else
+                {
+                    loadingProgress = 1;
+                    loadingImage.fillAmount = 1;
+                    currentFillTime = totalTimeToFill;
                 }
             }
-            /*
-            else if (loadingImage.fillAmount >= 0.99f)
-            {
-                LogComponent.SetLogEvent("Votado: " + this.name);
-            }
-            */
             else
             {
-                loadingProgress = 1;
-                loadingImage.fillAmount = 1;
-                currentFillTime = totalTimeToFill;
+                if (loadingProgress < 1)
+                {
+                    loadingProgress = 0;
+                    loadingImage.fillAmount = 0;
+                    currentFillTime = 0;
+                }
+                else
+                {
+                    loadingProgress = 1;
+                    loadingImage.fillAmount = 1;
+                    currentFillTime = totalTimeToFill;
+                }
             }
         }
-        else
-        {
-            loadingProgress = 0;
-            loadingImage.fillAmount = 0;
-            currentFillTime = 0;
-        }
+        
     }
 }

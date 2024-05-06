@@ -10,6 +10,7 @@ TagManager:
   - EscalerasMecanicas
   - Autobus
   - CarasVotacion
+  - TarjetPos
   layers:
   - Default
   - TransparentFX
