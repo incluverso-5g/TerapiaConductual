@@ -144,17 +144,22 @@ public class CamPublisher : MonoBehaviour
             if (isInit)
             {
                 Color32[] img = capture.GetImgCopy();
+                //Debug.Log($"[PUBLISH] Getting img copy: {img}");
                 if (img != null)
                 {
                     GCHandle pixelHandle = GCHandle.Alloc(img, GCHandleType.Pinned);
                     try
                     {
+                        //Debug.Log($"[PUBLISH] Start publish: {img}");
                         IntPtr ptr = pixelHandle.AddrOfPinnedObject();
+                        //Debug.Log($"[PUBLISH] Before Publish function is called: {img}");
                         Publish(ptr);
+                        //Debug.Log($"[PUBLISH] End publish: {img}");
                     }
                     finally
                     {
                         pixelHandle.Free(); // Ensure to free the GCHandle
+                        //Debug.Log($"[PUBLISH] GCHangle free: {img}");
                     }
                 }
             }
@@ -163,8 +168,10 @@ public class CamPublisher : MonoBehaviour
 
     public void Publish(IntPtr ptr)
     {
+        //Debug.Log($"[PUBLISH] Start publish function: {ptr}");
         if (ptr != IntPtr.Zero)
         {
+            //Debug.Log($"[PUBLISH] Start publish function if prt is different from zero: {ptr}");
 #if UNITY_ANDROID && !UNITY_EDITOR
             publisher.SendMsg(ptr, width, height, channels, JPEGCompression, resize, targetWidth, !flip, toBGR);
 #else
@@ -172,5 +179,6 @@ public class CamPublisher : MonoBehaviour
 #endif
             //ptr = IntPtr.Zero;
         }
+        //Debug.Log($"[PUBLISH] End publish function: {ptr}");
     }
 }

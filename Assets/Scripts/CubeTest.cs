@@ -271,7 +271,7 @@ public class CubeTest : MonoBehaviour
         }
         else if (uri == "Poner en movimiento" || uri == "Parar")
         {
-            if (SceneManager.GetActiveScene().name == "EscalerasMetro" || SceneManager.GetActiveScene().name == "EscalerasMetroBajada")
+            if (SceneManager.GetActiveScene().name == "EscalerasMecanicas" || SceneManager.GetActiveScene().name == "EscalerasMecanicasBajada")
             {
                 ControlEscalerasMecanicas(uri);
             }
@@ -325,11 +325,11 @@ public class CubeTest : MonoBehaviour
             if (uri == "trueVotacion")
             {
                 LogComponent.SetLogEvent("Empieza votacion");
-                SceneManager.LoadScene("Votacion", LoadSceneMode.Additive);
+                SceneManager.LoadScene("VotacionPequena", LoadSceneMode.Additive);
             }
             else if (uri == "falseVotacion")
             {
-                SceneManager.UnloadSceneAsync("Votacion");
+                SceneManager.UnloadSceneAsync("VotacionPequena");
             }
             else
             {
@@ -344,7 +344,6 @@ public class CubeTest : MonoBehaviour
 
         if (uri.EndsWith(".mp4")) //CAMBIO DE VIDEO
         {
-            //CambioVideo(uri);
             StartCoroutine(FadeAndLoadVideo(uri));
         }
         else if (uri == "+" || uri == "-") //CAMBIO TRANSPARENCIA DE ESCALERAS
@@ -365,7 +364,7 @@ public class CubeTest : MonoBehaviour
         }
         else if (uri == "Poner en movimiento" || uri == "Parar")
         {
-            if (SceneManager.GetActiveScene().name == "EscalerasMetro" || SceneManager.GetActiveScene().name == "EscalerasMetroBajada")
+            if (SceneManager.GetActiveScene().name == "EscalerasMecanicas" || SceneManager.GetActiveScene().name == "EscalerasMecanicasBajada")
             {
                 ControlEscalerasMecanicas(uri);
             }
@@ -427,11 +426,11 @@ public class CubeTest : MonoBehaviour
 
         if (uri == "trueRayo")
         {
-            scriptRay.LR.enabled = true;
+            scriptRay.rayoSi = true;
         } 
         else if (uri == "falseRayo") 
         {
-            scriptRay.LR.enabled = false;
+            scriptRay.rayoSi = false;
         }
     }
 
@@ -557,18 +556,22 @@ public class CubeTest : MonoBehaviour
         } 
         else if (uri == "girar90") 
         {
-            rotation3 = Quaternion.Euler(rotation3.x, rotation3.y + 90, rotation3.z);
+            //recenter.Girar90();
+            OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(Camera.main.transform.rotation.x, Camera.main.transform.rotation.y+90, Camera.main.transform.rotation.z));
+            //rotation3 = Quaternion.Euler(rotation3.x, rotation3.y + 90, rotation3.z);
         } 
         else if (uri == "girar180")
         {
-            rotation3 = Quaternion.Euler(rotation3.x, rotation3.y + 180, rotation3.z);
+            OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(Camera.main.transform.rotation.x, Camera.main.transform.rotation.y + 180, Camera.main.transform.rotation.z));
+            //rotation3 = Quaternion.Euler(rotation3.x, rotation3.y + 180, rotation3.z);
         }
         else if (uri == "girarmenos90") 
         {
-            rotation3 = Quaternion.Euler(rotation3.x, rotation3.y - 90, rotation3.z);
+            OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(Camera.main.transform.rotation.x, Camera.main.transform.rotation.y - 90, Camera.main.transform.rotation.z));
+            //rotation3 = Quaternion.Euler(rotation3.x, rotation3.y - 90, rotation3.z);
         }
 
-        trackingSpace.transform.rotation = rotation3;
+        //trackingSpace.transform.rotation = rotation3;
 //#endif
 
         /*
@@ -744,6 +747,7 @@ public class CubeTest : MonoBehaviour
         Debug.Log("Entra cambio de escena");
        
         CambioEscena(uri);
+        recenter.RecenterPos();
 
         // Fade Out
         while (color.x > 0f)
@@ -806,91 +810,78 @@ public class CubeTest : MonoBehaviour
 
     public void CambioVideo(string uri)
     {
-
-#if UNITY_ANDROID && !UNITY_EDITOR
         Quaternion rotation = OVROrigin.transform.rotation;
-#else
-        Quaternion rotation = XRRig.transform.rotation;
-#endif
+
         videoPlayer.Stop();
         Debug.Log("Launching video" + uri);
-
-        //LogComponent.SetLogState(uri);
 
         videoPlayer.url = "/sdcard/Movies/EscenariosNeutrosCortado/" + uri;
         videoPlayer.Prepare();
 
-        /*
-        if (SceneManager.GetActiveScene().name == "EscenariosNeutros") 
-        {
-            RenderSettings.skybox = materialVideosNeutros;
+        //recenter.RecenterPos();
 
-#if UNITY_ANDROID && !UNITY_EDITOR
-            rotation.y = 0;
-            videoPlayer.url = "/sdcard/Movies/EscenariosNeutrosCortado/" + uri;
-            videoPlayer.Prepare();
-#else
-            rotation.y = 0;
-            XRRig.transform.rotation = rotation;
-            videoPlayer.url = "C:/Users/mgm/Downloads/ffmpeg-2023-09-07-git-9c9f48e7f2-essentials_build/ffmpeg-2023-09-07-git-9c9f48e7f2-essentials_build/bin/EscenariosNeutrosCortado/" + uri;
-#endif
+        if (uri == "CapturaAmigable02_1_15.mp4"  || uri == "CapturaAmigable05.mp4")
+        {
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, 180, 0));
+            recenter.Girar(180);
         }
-        else if (SceneManager.GetActiveScene().name == "CapturasEscaleras") 
+        else if (uri == "CapturaAmigable01_1_15.mp4")
         {
-            RenderSettings.skybox = materialCapturas;
-
-            Debug.Log("Target texture is: " + videoPlayer.targetTexture);
-#if UNITY_ANDROID && !UNITY_EDITOR
-            videoPlayer.url = "/sdcard/Movies/EscenariosNeutrosCortado/" + uri;
-            videoPlayer.Prepare();
-#else
-            videoPlayer.url = "C:/Users/mgm/Downloads/VideosCapturasEscaleras/VideosCapturasEscaleras/" + uri;
-#endif
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, -90, 0));
+            recenter.Girar(220);
         }
-        */
-
-        /*if (videoPlayer.isPrepared == true) {
-            videoPlayer.Play();
-        }*/
-
-        if (uri == "Secuencia 01.mp4" || uri == "Secuencia 10.mp4" || uri == "Secuencia 11.mp4" || uri == "Secuencia 12.mp4" || uri == "Secuencia 13.mp4" || uri == "Secuencia 15.mp4" || uri == "CapturaAmigable01_1_15.mp4" || uri == "CapturaAmigable02_1_15.mp4" || uri == "CapturaAmigable03_1_15.mp4" || uri == "CapturaAmigable04_1_15.mp4" || uri == "CapturaAmigable05.mp4")
+        else if (uri == "CapturaAmigable04_1_15.mp4")
         {
-            rotation.y = 180;
-
-#if UNITY_ANDROID && !UNITY_EDITOR
-            OVROrigin.transform.rotation = rotation;
-#else
-            XRRig.transform.rotation = rotation;
-#endif
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, -90, 0));
+            recenter.Girar(210);
         }
-        else if (uri == "ESCALERAS_2024_3.mp4" || uri == "ESCALERAS_2024_1.mp4" || uri == "ESCALERAS_2024_4.mp4") 
+        else if (uri == "CapturaAmigable03_1_15.mp4") 
         {
-            rotation.y = -90;
-
-#if UNITY_ANDROID && !UNITY_EDITOR
-            OVROrigin.transform.rotation = rotation;
-#else
-            XRRig.transform.rotation = rotation;
-#endif
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, -90, 0));
+            recenter.Girar(-90);
         }
-        else if (uri == "ESCALERAS_2024_5.mp4")
+        else if (uri == "Captura_Exterior_Subida.mp4")
         {
-            rotation.y = 90;
-
-#if UNITY_ANDROID && !UNITY_EDITOR
-            OVROrigin.transform.rotation = rotation;
-#else
-            XRRig.transform.rotation = rotation;
-#endif
+            //this.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(this.transform.rotation.eulerAngles.x, Camera.main.transform.eulerAngles.y, Camera.main.transform.eulerAngles.z));
+            //rotation.y = 180;
+            //OVROrigin.transform.rotation = rotation;
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, 90, 0));
+            recenter.Girar(60);
         }
-        else
+        else if (uri == "Captura_Exterior_Bajada.mp4")
         {
-            rotation.y = 0;
-#if UNITY_ANDROID && !UNITY_EDITOR
-            OVROrigin.transform.rotation = rotation;
-#else
-            XRRig.transform.rotation = rotation;
-#endif
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, 45, 0));
+            recenter.Girar(55);
+        }
+        else if (uri == "Captura_Ruta_Fuera.mp4")
+        {
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0,-110, 0));
+            recenter.Girar(-150);
+        }
+        else if (uri == "Captura_Ruta_Dentro.mp4")
+        {
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, 45, 0));
+            recenter.Girar(55);
+        }
+        else if (uri == "Captura_Naranjas_Bajada.mp4" || uri == "Captura_Naranjas_Subida.mp4")
+        {
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, 180, 0));
+            recenter.Girar(215);
+        }
+        else if (uri == "Captura_Grises_Bajada.mp4" || uri == "Captura_Grises_Subida.mp4")
+        {
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, 200, 0));
+            recenter.Girar(200);
+        }
+        else if (uri == "Captura_Mecanicas_Bajada.mp4")
+        {
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, -90, 0));
+            recenter.Girar(-90);
+        }
+        else if (uri == "Captura_Mecanicas_Subida.mp4")
+        {
+            //OVROrigin.transform.SetPositionAndRotation(Camera.main.transform.position, Quaternion.Euler(0, 180, 0));
+            recenter.Girar(190);
         }
     }
 

@@ -401,6 +401,7 @@
     <None Include="Assets\Resources\offloading_logs2024_04_12H17_09_26Z.txt" />
     <None Include="Assets\SegmentationPackage\Resources\offloading_logs2023_03_02H23_45_24Z.txt" />
     <None Include="Assets\SegmentationPackage\Oculus\SampleFramework\Usage\Passthrough\Materials\SelectivePassthroughSoft.shader" />
+    <None Include="Assets\Resources\offloading_logs2024_05_10H17_21_28Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_12H17_13_24Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_24H16_14_41Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_29H16_28_04Z.txt" />
@@ -475,6 +476,7 @@
     <None Include="Assets\Resources\offloading_logs2024_04_22H16_48_40Z.txt" />
     <None Include="Assets\SegmentationPackage\Plugins\opencv_features2d343.dll" />
     <None Include="Assets\Resources\offloading_logs2024_04_15H16_58_17Z.txt" />
+    <None Include="Assets\Resources\offloading_logs2024_05_10H16_51_11Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_24H12_42_02Z.txt" />
     <None Include="Assets\SegmentationPackage\Resources\offloading_logs2023_03_02H16_01_35Z.txt" />
     <None Include="Assets\SegmentationPackage\Oculus\SampleFramework\Usage\HandsTrainExample\Shaders\OculusSampleTrainPropsShader.shader" />
@@ -488,6 +490,7 @@
     <None Include="Assets\Resources\offloading_logs2024_04_05H17_59_09Z.txt" />
     <None Include="Assets\SegmentationPackage\Plugins\opencv_flann343.dll" />
     <None Include="Assets\Resources\offloading_logs2024_04_29H16_34_13Z.txt" />
+    <None Include="Assets\Resources\offloading_logs2024_05_10H17_05_37Z.txt" />
     <None Include="Assets\SegmentationPackage\Resources\offloading_logs2023_03_02H17_37_12Z.txt" />
     <None Include="Assets\SegmentationPackage\Resources\offloading_logs2023_03_02H16_18_55Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_29H16_30_35Z.txt" />
@@ -519,6 +522,7 @@
     <None Include="Assets\Resources\offloading_logs2024_04_24H12_24_52Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_11H11_18_37Z.txt" />
     <None Include="Assets\SegmentationPackage\Resources\offloading_logs2023_03_02H16_20_49Z.txt" />
+    <None Include="Assets\Resources\offloading_logs2024_05_10H16_51_45Z.txt" />
     <None Include="Assets\SegmentationPackage\Resources\offloading_logs2023_03_02H16_59_23Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_24H14_32_33Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_04H18_28_21Z.txt" />
@@ -546,6 +550,7 @@
     <None Include="Assets\Resources\offloading_logs2024_04_11H17_43_05Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_26H16_45_39Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_15H17_02_03Z.txt" />
+    <None Include="Assets\CaritasTerapia\AlwaysOnTop3.shader" />
     <None Include="Assets\Resources\offloading_logs2024_04_12H17_10_21Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_11H17_23_32Z.txt" />
     <None Include="Assets\SegmentationPackage\Plugins\opencv_photo343.dll" />
@@ -560,6 +565,7 @@
     <None Include="Assets\SegmentationPackage\Oculus\Avatar\Samples\SocialStarter\README.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_11H11_34_39Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_22H16_48_28Z.txt" />
+    <None Include="Assets\Resources\offloading_logs2024_05_10H15_59_13Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_11H10_50_19Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_02H18_51_52Z.txt" />
     <None Include="Assets\SegmentationPackage\Oculus\SampleFramework\Usage\OVROverlayCanvas\Shaders\UI Default Correct.shader" />
@@ -590,6 +596,7 @@
     <None Include="Assets\Resources\offloading_logs2024_04_24H17_14_09Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_07H9_30_23Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_12H17_16_22Z.txt" />
+    <None Include="Assets\Resources\offloading_logs2024_05_10H16_52_39Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_12H17_12_14Z.txt" />
     <None Include="Assets\SegmentationPackage\Plugins\opencv_video343.dll" />
     <None Include="Assets\Resources\offloading_logs2024_04_15H15_40_19Z.txt" />
@@ -650,6 +657,7 @@
     <None Include="Assets\SegmentationPackage\Resources\offloading_logs2023_03_02H17_37_40Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_15H17_00_22Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_24H17_18_48Z.txt" />
+    <None Include="Assets\CaritasTerapia\AlwaysOnTop2.shader" />
     <None Include="Assets\Resources\offloading_logs2024_04_07H9_27_16Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_24H17_04_38Z.txt" />
     <None Include="Assets\SegmentationPackage\Resources\offloading_logs2023_03_02H16_25_27Z.txt" />
@@ -669,6 +677,7 @@
     <None Include="Assets\Resources\offloading_logs2024_04_16H11_09_13Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_15H15_37_05Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_05H14_30_49Z.txt" />
+    <None Include="Assets\Resources\offloading_logs2024_05_10H16_00_16Z.txt" />
     <None Include="Assets\SegmentationPackage\Plugins\opencv_dnn343.dll" />
     <None Include="Assets\Resources\offloading_logs2024_04_03H10_02_03Z.txt" />
     <None Include="Assets\SegmentationPackage\Resources\offloading_logs2023_03_01H15_38_36Z.txt" />
@@ -745,6 +754,7 @@
     <None Include="Assets\Resources\offloading_logs2024_04_11H10_06_55Z.txt" />
     <None Include="Assets\SegmentationPackage\Materials\WebcamChromaGood.shader" />
     <None Include="Assets\Resources\offloading_logs2024_04_05H15_09_04Z.txt" />
+    <None Include="Assets\CaritasTerapia\AlwaysOnTop.shader" />
     <None Include="Assets\Resources\offloading_logs2024_04_15H17_22_28Z.txt" />
     <None Include="Assets\Resources\offloading_logs2024_04_24H14_51_39Z.txt" />
     <None Include="Assets\SegmentationPackage\Resources\offloading_logs2023_03_02H18_14_56Z.txt" />

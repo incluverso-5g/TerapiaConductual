@@ -322,7 +322,7 @@ MeshCollider:
   m_GameObject: {fileID: 90295691}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   m_Convex: 0
   m_CookingOptions: 30
@@ -336,7 +336,7 @@ BoxCollider:
   m_GameObject: {fileID: 90295691}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -2124,8 +2124,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 391372610}
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.681, y: -1.1629, z: 7.0608}
-  m_LocalScale: {x: 5.2279625, y: 5.439973, z: 0.01}
+  m_LocalPosition: {x: -0.681, y: -1.1629, z: 7.0778}
+  m_LocalScale: {x: 5.1939807, y: 5.439973, z: 0.01}
   m_Children: []
   m_Father: {fileID: 585393306}
   m_RootOrder: 1
@@ -2139,7 +2139,7 @@ BoxCollider:
   m_GameObject: {fileID: 391372610}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -2201,7 +2201,7 @@ MeshCollider:
   m_GameObject: {fileID: 391372610}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   m_Convex: 0
   m_CookingOptions: 30
@@ -2453,7 +2453,7 @@ BoxCollider:
   m_GameObject: {fileID: 417532848}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -2515,7 +2515,7 @@ MeshCollider:
   m_GameObject: {fileID: 417532848}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   m_Convex: 0
   m_CookingOptions: 30
@@ -3161,7 +3161,7 @@ BoxCollider:
   m_GameObject: {fileID: 519098046}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -3237,7 +3237,7 @@ MeshCollider:
   m_GameObject: {fileID: 519098046}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   m_Convex: 0
   m_CookingOptions: 30
@@ -5406,7 +5406,7 @@ BoxCollider:
   m_GameObject: {fileID: 861640733}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -5468,7 +5468,7 @@ MeshCollider:
   m_GameObject: {fileID: 861640733}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   m_Convex: 0
   m_CookingOptions: 30
@@ -7946,7 +7946,7 @@ BoxCollider:
   m_GameObject: {fileID: 1067346769}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -8008,7 +8008,7 @@ MeshCollider:
   m_GameObject: {fileID: 1067346769}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   m_Convex: 0
   m_CookingOptions: 30
@@ -9077,8 +9077,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1150345092}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.9259, y: 1.294, z: -2.85}
-  m_LocalScale: {x: 0.47465813, y: 1, z: 0.9535372}
+  m_LocalPosition: {x: 2.925901, y: 1.2939996, z: -2.8500013}
+  m_LocalScale: {x: 0.47465828, y: 1, z: 0.9535376}
   m_Children: []
   m_Father: {fileID: 1575958143}
   m_RootOrder: 9
@@ -10497,7 +10497,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354139597}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.204875, y: 0.564, z: -4.0822096}
+  m_LocalPosition: {x: -4.204875, y: 0.48, z: -4.0822096}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 902765573}
@@ -10903,8 +10903,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1391604026}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.287, y: 3.367, z: -4.87}
-  m_LocalScale: {x: 0.19146898, y: 1, z: 0.4479514}
+  m_LocalPosition: {x: -3.244143, y: 3.3439999, z: -4.870001}
+  m_LocalScale: {x: 0.19146903, y: 1, z: 0.44795147}
   m_Children: []
   m_Father: {fileID: 1575958143}
   m_RootOrder: 10
@@ -11747,7 +11747,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1575958142}
   m_LocalRotation: {x: 0, y: 0.7071068, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: -5.76, y: -4.98, z: 4.27}
+  m_LocalPosition: {x: -5.76, y: -4.88, z: 4.32}
   m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
   m_Children:
   - {fileID: 585393306}
@@ -13026,7 +13026,7 @@ BoxCollider:
   m_GameObject: {fileID: 1649669682}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -13088,7 +13088,7 @@ MeshCollider:
   m_GameObject: {fileID: 1649669682}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   m_Convex: 0
   m_CookingOptions: 30
@@ -17160,7 +17160,7 @@ BoxCollider:
   m_GameObject: {fileID: 2103623528}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -17222,7 +17222,7 @@ MeshCollider:
   m_GameObject: {fileID: 2103623528}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   m_Convex: 0
   m_CookingOptions: 30

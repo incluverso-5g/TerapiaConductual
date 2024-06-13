@@ -20,8 +20,14 @@ public class SC_CircularLoading : MonoBehaviour
 
     public bool votado = false;
 
+    //Para el rayo
+    public GameObject rayCamera;
+    RayCamera scriptRay;
+
     void Start()
     {
+        scriptRay = rayCamera.GetComponent<RayCamera>();
+
         cubeTest = GameObject.Find("Object");
         LogComponent = cubeTest.GetComponent<LogSaver>();
         currentFillTime = 0;
@@ -38,7 +44,7 @@ public class SC_CircularLoading : MonoBehaviour
 
     void Update()
     {
-        if (votado== false) 
+        if (votado == false)
         {
             if (shouldUpdate)
             {
@@ -53,6 +59,7 @@ public class SC_CircularLoading : MonoBehaviour
                     {
                         votado = true;
                         LogComponent.SetLogEvent("Votado," + this.name);
+                        scriptRay.rayoSi = false;
                     }
                 }
                 else

@@ -460,13 +460,22 @@ public class CameraCapture : MonoBehaviour
     {
         lock (pacoLock)
         {
-            if (img != null)
-            {
-                return (Color32[])img.Clone();
+            var imgRef = img;
+
+            if (imgRef != null) {
+
+                //Debug.Log($"[CAPTURE] Returning img copy: {img}");
+                Array.Copy(img, new Color32[img.Length], img.Length);
+                //Debug.Log($"[CAPTURE] Returning img copy after copying: {img}");
+                    
+                return img;
             }
             return null;
         }
+
     }
+
+
 
     public IntPtr RenderPtr()
     {
@@ -575,6 +584,7 @@ public class CameraCapture : MonoBehaviour
                     renderTex.LoadRawTextureData(renderPixelPtr, texWidth * height * 4);
                     img = renderTex.GetPixels32();
                     pixelHandle.Target = img;
+                    //Debug.Log($"[CAPTURE] Reading img {img} from pointer {renderPixelPtr}");
                     renderTex.Apply();
                 }
 
