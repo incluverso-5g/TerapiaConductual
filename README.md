@@ -1,6 +1,12 @@
 # APP Unity Conductual - Miedo a las escaleras
 
-Aplicación de Unity para las Meta Quest 2
+Aplicación desarrollada en Unity para las Meta Quest 2
+
+---
+
+## Apk
+
+Apk ubicado en: */Apk_UltimaVersion/BehavioralTherapy_stairs_phobia.apk*
 
 ---
 
@@ -12,4 +18,10 @@ Aplicación de Unity para las Meta Quest 2
     - Instalar app en las Meta Quest 2
     - Ir a los permisos de aplicaciones y aparecerá un nuevo permiso llamado *Connected cameras*
     - Dar acceso a la aplicación *BehavioralTherapy_stairs_phobia.apk*
+
+---
+
+## Requisitos si se quiere recompilar
+
+- **Versión Unity**: 2020.3.48f1
 
