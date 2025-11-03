@@ -6,7 +6,7 @@ Aplicación desarrollada en Unity para las Meta Quest 2
 
 ## Apk
 
-Apk ubicado en: */Apk_UltimaVersion/BehavioralTherapy_stairs_phobia.apk*
+El apk definitivo es: *BehavioralTherapy_stairs_phobia.apk*
 
 ---
 
